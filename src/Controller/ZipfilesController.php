@@ -40,6 +40,11 @@ class ZipfilesController extends ControllerBase {
       return new RedirectResponse($return);
     }
 
+    if (!$this->checkPermissions($node, $field_name)) {
+      \Drupal::logger('zip_field_files')->warning('User does not have permission to download the file.');
+      return new RedirectResponse($return);
+    }
+
     $filename = $this->getFileName($node);
     $complete_filename = $this->getPreparedDestination($node, $filename);
     $config = \Drupal::configFactory()->getEditable('zip_field_files.settings');
@@ -116,4 +121,22 @@ class ZipfilesController extends ControllerBase {
     return $complete_filename;
   }
 
+  /**
+   * Check if the user has permission to download the file.
+   *
+   * @param Node $node
+   * @param String $field_name
+   * @return bool
+   */
+  protected function checkPermissions(Node $node, String $field_name) {
+    $user = \Drupal::currentUser();
+    $field = $node->{$field_name};
+
+    if ($field->access('view', $user)) {
+      return TRUE;
+    }
+
+    return FALSE;
+
+  }
 }
