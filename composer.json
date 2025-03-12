@@ -2,7 +2,7 @@
     "name": "drupal/zip_field_files",
     "description": "Provides a formatter \"ZIP File\" for file-type fields which displays a link that allows you to download all the files for a field.",
     "type": "drupal-module",
-    "license": "GPL-2.0-or-later",
+    "license": "GPL-3.0-or-later",
     "keywords": ["Drupal", "Zip", "Files"],
     "authors": [
         {
