@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Menu\MenuLinkManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+// cspell: ignore zipfiles
 /**
  * The config form for the zip_field_files module.
  *
@@ -62,7 +63,7 @@ class ZipfilesSettingsForm extends ConfigFormBase {
     $form['save_uri'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Save in'),
-      '#description' => $this->t('Enter the uri where the file will be saved. For example "public://zip_field_files" or "private://zip_field_files". Save in public is not recomended.'),
+      '#description' => $this->t('Enter the uri where the file will be saved. For example "public://zip_field_files" or "private://zip_field_files". Save in public is not recommended.'),
       '#default_value' => $save_uri,
       '#states' => [
         'visible' => [

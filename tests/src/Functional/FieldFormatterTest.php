@@ -124,7 +124,7 @@ class FieldFormatterTest extends FileFieldTestBase {
   }
 
   /**
-   * Test download zip compresed file.
+   * Test download zip compressed file.
    */
   public function testUploadNodeFilesAndDownloadZip() {
     // Display creation form.

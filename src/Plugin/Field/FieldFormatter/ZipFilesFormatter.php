@@ -8,6 +8,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\Core\Link;
 
+// cspell: ignore zipfiles
 /**
  * Plugin implementation of the 'file_default' formatter.
  *
