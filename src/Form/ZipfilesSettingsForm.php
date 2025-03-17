@@ -2,12 +2,8 @@
 
 namespace Drupal\zip_field_files\Form;
 
-use Drupal\Core\Cache\CacheBackendInterface;
-use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Menu\MenuLinkManagerInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 // cspell: ignore zipfiles
 /**
@@ -69,7 +65,7 @@ class ZipfilesSettingsForm extends ConfigFormBase {
         'visible' => [
           ':input[name="save"]' => ['checked' => TRUE],
         ],
-      ]
+      ],
     ];
 
     return parent::buildForm($form, $form_state);
