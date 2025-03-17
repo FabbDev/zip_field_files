@@ -59,7 +59,7 @@ class ZipFilesFormatter extends GenericFileFormatter {
       '#default_value' => $this->getSetting('only_show_zip_link'),
     ];
     $form['no_link_when_only_one'] = [
-      '#title' => $this->t('Don\'t show when there is only one file'),
+      '#title' => $this->t("Don't show when there is only one file"),
       '#description' => $this->t('If there is only one file in the field, it may not make sense to download it in a zip file.'),
       '#type' => 'checkbox',
       '#default_value' => $this->getSetting('no_link_when_only_one'),

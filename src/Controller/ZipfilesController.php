@@ -124,9 +124,13 @@ class ZipfilesController extends ControllerBase {
   /**
    * Check if the user has permission to download the file.
    *
-   * @param Node $node
-   * @param String $field_name
+   * @param \Drupal\node\Entity\Node $node
+   *   The node object.
+   * @param string $field_name
+   *   The field name.
+   *
    * @return bool
+   *   True if user has permission, false otherwise.
    */
   protected function checkPermissions(Node $node, String $field_name) {
     $user = \Drupal::currentUser();
@@ -139,4 +143,5 @@ class ZipfilesController extends ControllerBase {
     return FALSE;
 
   }
+
 }
