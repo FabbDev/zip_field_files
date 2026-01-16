@@ -2,8 +2,10 @@
 
 namespace Drupal\zip_field_files\Controller;
 
+use Drupal\Core\Config\Entity\ThirdPartySettingsInterface;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -37,6 +39,10 @@ class ZipfilesController extends ControllerBase {
       return new RedirectResponse($return);
     }
     elseif ($node->{$field_name}->isEmpty()) {
+      return new RedirectResponse($return);
+    }
+
+    if (!$this->checkFieldEnabled($node, $field_name)) {
       return new RedirectResponse($return);
     }
 
@@ -142,6 +148,25 @@ class ZipfilesController extends ControllerBase {
 
     return FALSE;
 
+  }
+
+  /**
+   * Checks if creating a zip file for this particular field is enabled.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The entity the field's attached to.
+   * @param string $field_name
+   *   The field name.
+   *
+   * @return bool
+   *   TRUE if it's enabled; FALSE otherwise.
+   */
+  protected function checkFieldEnabled(NodeInterface $node, string $field_name): bool {
+    $field = $node->get($field_name)->getFieldDefinition();
+    if (!$field instanceof ThirdPartySettingsInterface) {
+      return FALSE;
+    }
+    return $field->getThirdPartySetting('zip_field_files', 'enabled', FALSE);
   }
 
 }

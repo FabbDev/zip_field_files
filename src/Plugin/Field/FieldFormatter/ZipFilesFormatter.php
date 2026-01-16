@@ -2,6 +2,8 @@
 
 namespace Drupal\zip_field_files\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Config\Entity\ThirdPartySettingsInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\file\Plugin\Field\FieldFormatter\GenericFileFormatter;
 use Drupal\Core\Form\FormStateInterface;
@@ -83,6 +85,16 @@ class ZipFilesFormatter extends GenericFileFormatter {
       'no_link_when_only_one_file' => TRUE,
       'link_text_label' => 'Download all',
     ] + parent::defaultSettings();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function isApplicable(FieldDefinitionInterface $field_definition): bool {
+    if (!$field_definition instanceof ThirdPartySettingsInterface) {
+      return FALSE;
+    }
+    return $field_definition->getThirdPartySetting('zip_field_files', 'enabled', FALSE);
   }
 
 }

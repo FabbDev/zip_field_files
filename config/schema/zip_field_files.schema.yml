@@ -14,3 +14,11 @@ field.formatter.settings.file_zip_field_files_default:
     link_text_label:
       type: string
       label: "Don't show when there is only one file"
+
+field.field.*.*.*.third_party.zip_field_files:
+  type: mapping
+  label: 'Zip field files settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Whether archive download for the field instance is enabled.'

@@ -1,0 +1,6 @@
+services:
+  _defaults:
+    autoconfigure: true
+    autowire: true
+
+  Drupal\zip_field_files\Hook\FormHooks: {}
