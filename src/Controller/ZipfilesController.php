@@ -10,8 +10,9 @@ use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Component\Utility\Html;
@@ -75,15 +76,14 @@ class ZipfilesController extends ControllerBase {
       }
     }
     $zip->close();
-
     if (file_exists($complete_filename)) {
-      $response = new Response();
-      $response->headers->set('Expires', '0');
-      $response->headers->set('Cache-Control', 'must-revalidate, post-check=0, pre-check=0');
-      $response->headers->set('Content-Type', 'application/zip');
-      $response->headers->set('Content-Disposition', 'attachment; filename="' . $filename . '"');
-      $response->headers->set('Content-Transfer-Encoding', 'binary');
-      $response->setContent(file_get_contents($complete_filename));
+      $headers = ['Content-Type' => 'application/zip'];
+      $zip_size = filesize($complete_filename);
+      if ($zip_size !== FALSE) {
+        $headers['Content-Length'] = $zip_size;
+      }
+      $response = new BinaryFileResponse($complete_filename, 200, $headers, FALSE);
+      $response->setContentDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $filename);
       return $response;
     }
     return new RedirectResponse($return);
