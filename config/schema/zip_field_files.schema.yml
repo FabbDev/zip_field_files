@@ -1,3 +1,17 @@
+zip_field_files.settings:
+  type: config_object
+  label: Zip Field Files settings
+  mapping:
+    filename:
+      type: string
+      label: The zip file name
+    save:
+      type: boolean
+      label: Whether to persist the zip file between requests
+    save_uri:
+      type: string
+      label: The URI where the file will be saved if persisted
+
 field.formatter.settings.file_zip_field_files_default:
   type: mapping
   label: 'file_zip_field_files_default config'

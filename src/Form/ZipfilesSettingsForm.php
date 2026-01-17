@@ -35,7 +35,7 @@ class ZipfilesSettingsForm extends ConfigFormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
     $config = $this->config('zip_field_files.settings');
     $filename = $config->get('filename');
-    $save = $config->get('save') ?? 0;
+    $save = $config->get('save');
     $save_uri = $config->get('save_uri');
 
     $form['filename'] = [
@@ -86,15 +86,10 @@ class ZipfilesSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    $save_uri = NULL;
-    if ($form_state->getValue('save')) {
-      $save_uri = $form_state->getValue('save_uri');
-    }
-
     $this->config('zip_field_files.settings')
       ->set('filename', $form_state->getValue('filename'))
       ->set('save', $form_state->getValue('save'))
-      ->set('save_uri', $save_uri)
+      ->set('save_uri', $form_state->getValue('save_uri'))
       ->save();
     parent::submitForm($form, $form_state);
   }
