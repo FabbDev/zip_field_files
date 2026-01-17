@@ -17,8 +17,11 @@
         "issues": "https://www.drupal.org/project/issues/zip_field_files",
         "source": "https://git.drupalcode.org/project/zip_field_files"
     },
-
     "require": {
+        "ext-zip": "*",
         "drupal/core": "^9.2 || ^10 || ^11"
+    },
+    "config": {
+        "sort-packages": true
     }
 }

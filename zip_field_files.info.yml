@@ -4,3 +4,8 @@ package: Field types
 type: module
 configure: zip_field_files.settings
 core_version_requirement: ^9.2 || ^10 || ^11
+dependencies:
+  - drupal:field
+  - drupal:file
+  - drupal:node
+  - drupal:user
