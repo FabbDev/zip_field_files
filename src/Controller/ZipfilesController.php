@@ -4,6 +4,10 @@ namespace Drupal\zip_field_files\Controller;
 
 use Drupal\Core\Config\Entity\ThirdPartySettingsInterface;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Field\EntityReferenceFieldItemListInterface;
+use Drupal\file\Entity\File;
+use Drupal\file\FileInterface;
+use Drupal\media\MediaInterface;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -60,7 +64,7 @@ class ZipfilesController extends ControllerBase {
     }
     $zip = new \ZipArchive();
     if ($zip->open($complete_filename, $operation) === TRUE) {
-      foreach ($node->{$field_name}->referencedEntities() as $file) {
+      foreach ($this->getReferencedFiles($node, $field_name) as $file) {
         $field_filepath = \Drupal::service('file_system')->realpath($file->getFileUri());
         if (file_exists($field_filepath)) {
           $zip->addFile($field_filepath, $file->getFilename());
@@ -83,6 +87,43 @@ class ZipfilesController extends ControllerBase {
       return $response;
     }
     return new RedirectResponse($return);
+  }
+
+  /**
+   * Returns all the relevant file entities for the node's field.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   The node.
+   * @param string $field_name
+   *   The field name.
+   *
+   * @return iterable<FileInterface>
+   *   The file entities.
+   */
+  protected function getReferencedFiles(NodeInterface $node, string $field_name): iterable {
+    $entities = $node->get($field_name)->referencedEntities();
+    if (!$entities) {
+      return;
+    }
+
+    $media_file_ids = [];
+    foreach ($entities as $entity) {
+      if ($entity instanceof FileInterface) {
+        yield $entity;
+      }
+      elseif ($entity instanceof MediaInterface) {
+        if ($this->getMediaTargetType($entity) === 'file') {
+          $media_file_id = $entity->getSource()->getSourceFieldValue($entity);
+          if ($media_file_id) {
+            $media_file_ids[] = $media_file_id;
+          }
+        }
+      }
+    }
+
+    if ($media_file_ids) {
+      yield from File::loadMultiple($media_file_ids);
+    }
   }
 
   /**
@@ -125,6 +166,25 @@ class ZipfilesController extends ControllerBase {
     }
 
     return $complete_filename;
+  }
+
+  /**
+   * Gets the source field target type if it's a reference field.
+   *
+   * @param \Drupal\media\MediaInterface $media
+   *   The media entity.
+   *
+   * @return string
+   *   If the media type has an entity reference source field it will return the
+   *   target entity type ID; otherwise it returns NULL.
+   */
+  protected function getMediaTargetType(MediaInterface $media): ?string {
+    $bundle = $media->get('bundle')->entity;
+    $definition = $media->getSource()->getSourceFieldDefinition($bundle);
+    if (!is_a($definition->getClass(), EntityReferenceFieldItemListInterface::class, TRUE)) {
+      return NULL;
+    }
+    return $definition->getSetting('target_type');
   }
 
   /**

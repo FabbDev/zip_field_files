@@ -36,7 +36,7 @@ final class FormHooks {
 
     $target_type = $entity->getFieldStorageDefinition()
       ->getSetting('target_type');
-    if (!in_array($target_type, ['file'], TRUE)) {
+    if (!in_array($target_type, ['file', 'media'], TRUE)) {
       return;
     }
 
@@ -51,6 +51,7 @@ final class FormHooks {
       '#default_value' => $entity->getThirdPartySetting('zip_field_files', 'enabled'),
       '#description'  => match($target_type) {
         'file' => t("Enable this to make all the files in the field available for download as a single zip archive."),
+        'media' => t("Enable this to make all the files in the referenced media available for download as a single zip archive."),
       },
     ];
 
